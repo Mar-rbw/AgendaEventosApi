@@ -2,6 +2,7 @@ from django.urls import path, include
 from rest_framework.routers import DefaultRouter
 from rest_framework_simplejwt.views import (TokenObtainPairView,
                                             TokenRefreshView)
+from drf_spectacular.views import (SpectacularAPIView, SpectacularSwaggerView)
 from . import api
 
 router = DefaultRouter()
@@ -20,5 +21,8 @@ urlpatterns = [
     path('auth/profile/', api.PerfilView.as_view(), name='perfil'),
     # Etiquetas
     # Etiqueta solo puede crear y obtener
-    path('etiquetas/', api.EtiquetaListCreateAPIView.as_view(), name='etiqueta_list_create')
+    path('etiquetas/', api.EtiquetaListCreateAPIView.as_view(), name='etiqueta_list_create'),
+    # Ruta de Swagger
+    path('api/schema/', SpectacularAPIView.as_view(), name='schema'),
+    path('api/docs/', SpectacularSwaggerView.as_view(url_name='schema'), name='swagger-ui'),
 ]

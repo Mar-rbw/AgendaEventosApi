@@ -225,3 +225,14 @@ Con token, mios=1 debe devolver los 8 eventos de ana y devolvió 12.
 Username: admin
 Email address: admin@admin.cl 
 Password: Admin2143
+
+# Implementación de Swagger
+- Se coloco drf-spectacular en requiremnts
+- Se integro a Installed_apps
+- Se agrego Default_Schema_Class
+- Se implemento Spectacular_settings
+- Se importaron las API views y se agregaron a la urls
+- Se creo un usuario para pruebas
+Credenciales:
+Steven
+Steven2143
