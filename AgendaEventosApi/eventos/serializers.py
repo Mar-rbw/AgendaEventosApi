@@ -36,8 +36,8 @@ class UsuarioSerializer(serializers.ModelSerializer):
         read_only_fields = ["id"]
         
 class RegistroSerializer(serializers.ModelSerializer):
-    password = serializers.CharField(write_only=True, validators=[validate_password], trim_whirespace=False)
-    password2 = serializers.CharField(write_only=True, trim_whirespace=False, label="Confirmar contraseña")
+    password = serializers.CharField(write_only=True, validators=[validate_password], trim_whitespace=False)
+    password2 = serializers.CharField(write_only=True, trim_whitespace=False, label="Confirmar contraseña")
     
     class Meta:
         model = User

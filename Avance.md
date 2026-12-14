@@ -102,3 +102,82 @@ min_length- Valida que la entrada contenga al menos este número de caracteres.
 allow_blank- Si se establece en True, la cadena vacía se considerará un valor válido. Si se establece en , Falsela cadena vacía se considerará inválida y generará un error de validación. El valor predeterminado es False.
 trim_whitespace- Si se establece en , True se recortan los espacios en blanco iniciales y finales. El valor predeterminado es True.
 ```
+- Se realizo una modificación para hacer seguimiento a posterior. Se creo en el serializador organizador con el proposito de al llamar, pase el nombre y no el numero de id para ver si realmente funciono la relación. 
+- Se termino de crear los serializers.
+
+
+# JWT
+## COnfiguración de JWT
+- Se reviso el ppt 22.
+- Se termino de configurar JWT en el entorno
+-Se realizarón la serialización y queryset y permisos
+- Se esta revisando detalle de cada endpoint en la tabla respyestas esperadas estaban la información de paginación
+- Se tuvo que buscar una opcion de commit para los serializadores para utilizar al usuario loggiado sea guardado como organizador al momento de crear un evento.
+- Se encontro https://medium.com/@lakshminp/drf-object-creation-methods-60476bb9783e
+```python
+def perform_create(self, serializer):
+    serializer.save(owner=self.request.user)
+```
+- Intente pero hubo error. Se me olvido lo siguiente:
+# urls.py
+from django.urls import path
+from .views import ProductListAPI
+urlpatterns = [
+    path("api/products/", ProductListAPI.as_view(), name="product_list_api"),
+]
+
+Why .as_view() Is Required
+Core Reason:
+Django expects a function, but you wrote a class
+- Y me acabo de dar cuenta que me falta, "Genio"
+```python
+path('', include(router.urls)),
+```
+- Debo buscar sobre como crear permisos personalizados.
+- Encontre https://testdriven-io.translate.goog/blog/built-in-permission-classes-drf/?_x_tr_sl=en&_x_tr_tl=es&_x_tr_hl=es&_x_tr_pto=sge
+- No se encontro lo que buscaba. 
+Encontre:
+https://www.django-rest-framework.org/api-guide/permissions/#djangoobjectpermissions
+- Se nombra especificamente el hacer custom permissions
+Encontre el codigo necesario 
+```python
+class IsOwnerOrReadOnly(permissions.BasePermission):
+    """
+    Object-level permission to only allow owners of an object to edit it.
+    Assumes the model instance has an `owner` attribute.
+    """
+
+    def has_object_permission(self, request, view, obj):
+        # Read permissions are allowed to any request,
+        # so we'll always allow GET, HEAD or OPTIONS requests.
+        if request.method in permissions.SAFE_METHODS:
+            return True
+
+        # Instance must have an attribute named `owner`.
+        return obj.owner == request.user
+```
+- Pensamientos de redactor: No habiamos dejado un protect en etiqueta? que error era si uno queria borrar algo con protect? 401? 410? Vamos a buscarlo. Genuinamente no me acuerdo
+- Se pregunto en google "Que error genera intentar borrar algo en una base de datos relacional con un atributo protegido" y la IA(Gemini creo) respondio "Al intentar borrar un registro que está siendo referenciado por una clave foránea (ForeignKey) con on_delete=models.PROTECT, Django lanza la excepción ProtectedError (django.db.models.deletion.ProtectedError).
+
+¿Qué ocurre en la API (Django / DRF)?
+
+• Si no capturas la excepción: El servidor fallará internamente y devolverá un error HTTP 500 Internal Server Error.
+• Si usas Django REST Framework (DRF) sin manejo personalizado: DRF no captura ProtectedError por defecto (a diferencia de otras excepciones propias), por lo que también responderá con un 500 Internal Server Error.
+
+¿Cómo manejarlo correctamente en una API?
+
+Para evitar el error 500 y darle una respuesta clara al cliente, debes capturar la excepción en el método destroy de tu vista (APIView o ModelViewSet) y devolver un código HTTP 400 Bad Request o 409 Conflict"
+
+
+-No estuve ni cerca. A ver... Si intenta borrar con protect, manda un ProtectError(categorizada como excepcion). En ese caso, el servidor falla y manda un error 500 si no es manejado. Se sugiere utilizar el método destroy de en este caso ModelViewSet para devolver un 400 o 409
+- Nada que ver, era Categoria y no etiqueta. Ta potente el olvido.
+
+
+## CORS
+- Creo que despues de toda la configuración podria implementar el CORS para probar la integración.-
+- Se abre el ppt 27
+- Se termino de configurar el CORS en settings y  cambio a   'http://127.0.0.1:3000','http://localhost:3000'.
+- Se hizo Check. Hubo el siguiente error TypeError: Field.__init__() got an unexpected keyword argument 'trim_whirespace'
+- Era un error de escritura  en trim_whitespace
+- Ya no hay error en Check
+
