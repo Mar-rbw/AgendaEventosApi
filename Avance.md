@@ -180,4 +180,48 @@ Para evitar el error 500 y darle una respuesta clara al cliente, debes capturar 
 - Se hizo Check. Hubo el siguiente error TypeError: Field.__init__() got an unexpected keyword argument 'trim_whirespace'
 - Era un error de escritura  en trim_whitespace
 - Ya no hay error en Check
+- Si funciona el CORS siii.
 
+## Paginación 
+
+- Según el diagnostico nos presenta lo siguiente
+
+A5 · Listado de eventos: paginación, búsqueda y filtros — 2/9
+✓
+A5.1 [E1 · Núcleo] El listado trae el sobre count, next, previous y results
+✗
+A5.2 [E1 · Núcleo] Tamaño de página por defecto 6 y "next" apunta a la página 2
+La primera página debe traer 6 eventos y trae 1.
+✗
+A5.3 [E1 · Núcleo] La segunda página trae los 4 restantes, con next null y previous con URL
+La página 2 debe traer 4 eventos y trae 1.
+✗
+A5.4 [E1 · Avanzado] page_size cambia el tamaño de la página
+Con page_size=3 deben venir 3 eventos y vienen 1.
+✓
+A5.5 [E1 · Núcleo] Una página que no existe responde 404 con "detail"
+✗
+A5.6 [E1 · Avanzado] search busca en título, descripción y lugar, sin distinguir mayúsculas
+La búsqueda debe considerar el campo descripcion.
+✗
+A5.7 [E1 · Avanzado] ordering: por defecto titulo ascendente; admite titulo, id y prefijo -
+La API no respondió o la petición fue bloqueada (¿API apagada, URL base incorrecta o CORS sin configurar?).
+✗
+A5.8 [E1 · Avanzado] categoria filtra por id; un valor no numérico se ignora
+El filtro por categoría debe devolver 2 eventos y devolvió 12.
+✗
+A5.9 [E1 · Avanzado] mios=1: con token solo los eventos del usuario; sin token se ignora
+Con token, mios=1 debe devolver los 8 eventos de ana y devolvió 12.
+
+- Entonces, a seguir con el sistema de paginación
+- Encontre en https://www.django-rest-framework.org/api-guide/pagination/#details-and-limitations
+- La forma en que el usuario pueda pedir menos elementos de una pagina. Si este tiene una tanda de 6 y pide 3 se le dan 3 pero si supera los 6 no lo toma
+-Pensamiento del relator: Quien dijo que era buena idea crear limitOff para las paginaciones. Podria servir para redes sociales pero sigo asustado que posiblemente Python pueda soporta esa carga con el patron de diseño observador. Quien hizo esa configuración estaba loco.
+ - Con eso deberia estar listo
+ ## Filtros
+- Bueno se logro implementar 
+
+## Que no se te olviden las credenciales
+Username: admin
+Email address: admin@admin.cl 
+Password: Admin2143
