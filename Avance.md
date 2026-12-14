@@ -219,6 +219,8 @@ Con token, mios=1 debe devolver los 8 eventos de ana y devolvió 12.
 -Pensamiento del relator: Quien dijo que era buena idea crear limitOff para las paginaciones. Podria servir para redes sociales pero sigo asustado que posiblemente Python pueda soporta esa carga con el patron de diseño observador. Quien hizo esa configuración estaba loco.
  - Con eso deberia estar listo
  ## Filtros
+Se me olvido agregar esto
+https://www.django-rest-framework.org/api-guide/viewsets/
 - Bueno se logro implementar 
 
 ## Que no se te olviden las credenciales
@@ -236,3 +238,65 @@ Password: Admin2143
 Credenciales:
 Steven
 Steven2143
+
+## Manejo de excepciones
+- Se revisaron la ppt 19
+- Se intento buscar más información sobre el manejo de excepciones personalizados
+https://www-django--rest--framework-org.translate.goog/api-guide/exceptions/?_x_tr_sl=en&_x_tr_tl=es&_x_tr_hl=es&_x_tr_pto=tc#custom-exception-handling
+- Se encontro Parsers cuando se exploro entre los articulos 
+-Se encontro 
+```python
+The default set of parsers may be set globally, using the DEFAULT_PARSER_CLASSES setting. For example, the following settings would allow only requests with JSON content, instead of the default of JSON or form data.
+
+
+REST_FRAMEWORK = {
+    'DEFAULT_PARSER_CLASSES': [
+        'rest_framework.parsers.JSONParser',
+    ]
+}
+
+```
+- Se integro "EXCEPTION_HANDLER": "eventos.exceptions.manejador_excepciones" para los custom exceptions
+- Se creo exceptions.py
+- Se integra el siguiente código 
+
+```python
+from rest_framework.views import exception_handler
+
+def custom_exception_handler(exc, context):
+    # Call REST framework's default exception handler first,
+    # to get the standard error response.
+    response = exception_handler(exc, context)
+
+    # Now add the HTTP status code to the response.
+    if response is not None:
+        response.data['status_code'] = response.status_code
+
+    return response
+```
+- Se tuvo que utilizar ia para arreglar el siguiente codigo:
+```python
+if response.status_code == 401:
+    return JsonResponse(
+        {'detail': 'Autenticación inválida o requerida.'},
+        status=401,
+        headers=dict(response.headers),
+        content_type='application/json'
+    )
+```
+headers=dict(response.headers) daba problemas para almacenar el encabezado. Se podria utilizar www-authentication, bear.
+- Se le consulto a la IA para cubrir los casos de details junto con errores especificos
+- non_field_errors soporta los errores generales
+    if response.status_code == 400:
+        datos = response.data
+        if isinstance(datos, dict) and 'non_field_errors' in datos:
+            datos = dict(datos)
+            datos['detail'] = ' '.join(
+                datos.pop('non_field_errors')
+            )
+        return JsonResponse(
+            datos,
+            status=400,
+            safe=False
+        )
+

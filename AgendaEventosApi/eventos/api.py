@@ -1,5 +1,6 @@
 from rest_framework import generics, viewsets, permissions, response, status, filters
 from django.db.models.deletion import ProtectedError
+from django.http import JsonResponse
 
 
 from .models import Categoria, Etiqueta, Evento
@@ -42,17 +43,8 @@ class CategoriaViewSet(viewsets.ModelViewSet):
         permissions.IsAuthenticatedOrReadOnly
     ]
     pagination_class = None
-    
-    def destroy(self, request, *args, **kwargs):
-        try:
-            return super().destroy(request, *args, **kwargs)
-        except ProtectedError:
-            return response.Response(
-                {
-                    "detail": "No se puede eliminar una categoría con eventos asociados."
-                },
-                status=status.HTTP_409_CONFLICT
-            )
+            
+            
 # Eventos
 
 class EventoViewSet(viewsets.ModelViewSet):

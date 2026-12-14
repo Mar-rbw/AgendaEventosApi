@@ -1,6 +1,13 @@
 from django.db import models
 from django.core.validators import MinLengthValidator 
 from django.contrib.auth.models import User
+from django.core.exceptions import ValidationError
+
+def ValidatorTextoNoVacio(value):
+    if not value.strip():
+        raise ValidationError(
+            "Mensaje ValidatorTextNoVacio: El campo no puede contener solo espacios en blanco."
+        )
 
 # Create your models here.
 class Categoria(models.Model):
@@ -10,7 +17,8 @@ class Categoria(models.Model):
             MinLengthValidator(
                 1,
                 "Mensaje MinLengthValidator de Categoria: Debe tener al menos 1 caracter."
-                )
+                ),
+            ValidatorTextoNoVacio
             ]
         )
     
@@ -28,7 +36,8 @@ class Etiqueta(models.Model):
             MinLengthValidator(
                 1,
                 "Mensaje MinLengthValidator de Etiqueta: Debe tener al menos 1 caracter."
-                )
+                ),
+            ValidatorTextoNoVacio
             ]
         )
     class Meta:
@@ -45,7 +54,8 @@ class Evento(models.Model):
             MinLengthValidator(
                 3,
                 "Mensaje MinLengthValidator de Titulo: Debe tener al menos 3 caracter."
-            )
+            ),
+            ValidatorTextoNoVacio
         ]
     )
     
@@ -55,6 +65,7 @@ class Evento(models.Model):
                 10,
                 "Mensaje MinLengthValidator de descripcion: Debe tener al menos 10 caracter."
             ),
+            ValidatorTextoNoVacio
         ]
     )
         
@@ -64,7 +75,8 @@ class Evento(models.Model):
             MinLengthValidator(
                 1,
                 "Mensaje MinLengthValidator de lugar: Debe tener al menos 1 caracter."
-                )
+            ),
+            ValidatorTextoNoVacio
             ]
         )
     
