@@ -81,3 +81,24 @@ class Etiqueta(models.Model):
 - Se termino de configurar el models.py
 - Se procedio con un check, hubo un error en views. Se hizo el cambio en path('api/v1/', include('eventos.urls')). Hubo un error de AttributeError: module 'eventos.api' has no attribute 'CategoriaViewSet'. Did you mean: 'CategoriaViewSetViewSet'? Era que CategoriaViewSetViewSet y no CategoriaViewSet en api.py. Ahora el check no presenta problemas.
 - Se logro makemigrations, migrate, showmigrations sobre eventos
+
+# Serializers
+## Revisión de repo GTA
+- Se reviso el contenido de la repo
+- Se encontro https://www-django--rest--framework-org.translate.goog/api-guide/fields/?_x_tr_sl=en&_x_tr_tl=es&_x_tr_hl=es&_x_tr_pto=tc#charfield
+- Se encontro lo siguiente
+```
+read_only¶
+Los campos de solo lectura se incluyen en la salida de la API, pero no deben incluirse en la entrada durante las operaciones de creación o actualización. Cualquier campo de solo lectura que se incluya incorrectamente en la entrada del serializador será ignorado.
+
+Configure esto para True garantizar que el campo se utilice al serializar una representación, pero no al crear o actualizar una instancia durante la deserialización.
+
+Por defecto es False
+
+Firma: CharField(max_length=None, min_length=None, allow_blank=False, trim_whitespace=True)
+
+max_length- Valida que la entrada no contenga más de este número de caracteres.
+min_length- Valida que la entrada contenga al menos este número de caracteres.
+allow_blank- Si se establece en True, la cadena vacía se considerará un valor válido. Si se establece en , Falsela cadena vacía se considerará inválida y generará un error de validación. El valor predeterminado es False.
+trim_whitespace- Si se establece en , True se recortan los espacios en blanco iniciales y finales. El valor predeterminado es True.
+```
