@@ -39,3 +39,45 @@ https://medium.com/@moizsardar056/mastering-generic-views-in-django-django-rest-
 
 # Se empezo a crear el model
 
+- Se reviso formato de los datos
+- Se utilizara el modelo Auth_user proporcionado por django para el usuario
+- Se reviso para ver los validators que podria ayudar en la validaciones del modelo:
+https://docs.djangoproject.com/en/6.1/ref/validators/
+- AL no encontrar un validador dedicado a espacio en blanco, se utilizo la IA para generar un validator y formatter para titulo.
+- Entre las propuestas se sugiriero utilizar el validador basado en regex. El resultado fue el siguiente:
+```python
+sin_espacios_extremos = RegexValidator(
+    regex=r"^\S(.*\S)?$",
+    message="No se permiten espacios en blanco al inicio o al final.",
+)
+```
+Se descarto el uso de la función. Por la forma planteada, el regex se volvia innecesariamente complejo y complejo su mantenibilidad a futuro sin fuertes conocimientos del mismo.
+
+Otra propuesta dada fue la siguiente y seleccionada
+```python
+def validar_sin_espacios_extremos(value):
+    if isinstance(value, str) and value != value.strip():
+        raise ValidationError(
+            "No se permiten espacios en blanco al inicio o al final."
+        )
+
+
+class Etiqueta(models.Model):
+    nombre = models.CharField(
+        max_length=100,
+        validators=[validar_sin_espacios_extremos],
+    )
+
+    def save(self, *args, **kwargs):
+        if isinstance(self.nombre, str):
+            # Formatea espacios internos dobles y extremos antes de guardar
+            self.nombre = re.sub(r"\s+", " ", self.nombre.strip())
+        super().save(*args, **kwargs)
+```
+
+-Se selecciono el siguiente codigo al presentar con mayor simplesa y mantenibilidad el uso de regex. Donde el validator, revisa si no se aplico un strip y el save le da el formato con el uso de regex más comprensible
+-Pensamiento del relator: No dar un limite de caracteres a una descripcion puede ser peligroso? Bueno, no esta declarado en el contrato y tampoco puedo predecir la extensión del json a entregar. Entonces, nada que hacerle por ahora. Tambien tendria que hacerle un tratamiento de trim?? pero la extensión de una descripción no se podria explotar algo. Deberia agregar tildes?? pero y si no tengo la sqlite no configurada para tildes?
+- Parece que soy estupido y no diferencie lo que era el gatillante del save en models y en el serializers al momento de aplicar y guardar los datos. Se movera su manejo a el serializer.
+- Se termino de configurar el models.py
+- Se procedio con un check, hubo un error en views. Se hizo el cambio en path('api/v1/', include('eventos.urls')). Hubo un error de AttributeError: module 'eventos.api' has no attribute 'CategoriaViewSet'. Did you mean: 'CategoriaViewSetViewSet'? Era que CategoriaViewSetViewSet y no CategoriaViewSet en api.py. Ahora el check no presenta problemas.
+- Se logro makemigrations, migrate, showmigrations sobre eventos
