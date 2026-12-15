@@ -300,3 +300,14 @@ headers=dict(response.headers) daba problemas para almacenar el encabezado. Se p
             safe=False
         )
 
+# Https
+- Se empezo a crear y organizar los https como si fuera una base
+- Se logro diseñar la base de los http
+- Se le pregunto en el buscador directamente "declarar constantes en http". Se consiguio la siguiente información
+```python
+@baseUrl = https://ejemplo.com
+@token = tu_token_aqui
+
+GET {{baseUrl}}/usuarios
+Authorization: Bearer {{token}}
+```
