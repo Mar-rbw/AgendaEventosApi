@@ -9,11 +9,9 @@ from .paginacion import EventoPaginacion
 # Permiso Dueño de evento
 class EsOrganizadorOReadOnly(permissions.BasePermission):
     message = "Sin permiso, solo el organizador puede modificar o eliminar el evento."
-    
     def has_object_permission(self, request, view, obj):
         if request.method in permissions.SAFE_METHODS:
             return True
-        
         return obj.organizador == request.user
 
 

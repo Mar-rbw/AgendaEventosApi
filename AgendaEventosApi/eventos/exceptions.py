@@ -17,12 +17,15 @@ def manejador_excepciones(exc, context):
         return None
 
     if response.status_code == 400:
+
         datos = response.data
-        if isinstance(datos, dict) and 'non_field_errors' in datos:
+
+        if isinstance(datos, dict) and "non_field_errors" in datos:
             datos = dict(datos)
-            datos['detail'] = ' '.join(
-                datos.pop('non_field_errors')
+            datos["detail"] = " ".join(
+                datos.pop("non_field_errors")
             )
+
         return JsonResponse(
             datos,
             status=400,
