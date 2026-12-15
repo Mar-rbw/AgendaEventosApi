@@ -1,14 +1,14 @@
 # Tokens
-@token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MzM1MTEzLCJpYXQiOjE3OTczMzMzMTMsImp0aSI6IjRkM2Q0NDhkMmVhMTRkYjY5MWZmOTk5MDQ4ZDk2MzliIiwidXNlcl9pZCI6IjQ5In0.ZyjxG9YhgcOXATDFYNYgZtRaBRHRnI_h48B_a6diQzU"
-@token2 = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MzMzNzg0LCJpYXQiOjE3OTczMzE5ODQsImp0aSI6IjFmYWEyMDU5ODFiMTRkMWRiNWEwYWZjYjZlZGRlYTNjIiwidXNlcl9pZCI6IjUwIn0.pmfqiFZUnVPBKaYw2rjtKn3gipOdF10AHu3ovWZjT-Q
-@refreshToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NzQxODM4NCwiaWF0IjoxNzk3MzMxOTg0LCJqdGkiOiI4MTdkMDhmODk0MTY0MWFiYWQ5ZmU2NWEwYzE0MDhkYiIsInVzZXJfaWQiOiI1MCJ9.qv8cI5AcvdGWkLqqCNBVc_yi_OoksIzIwGc96BDUeiQ
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MzM3NTExLCJpYXQiOjE3OTczMzU3MTEsImp0aSI6ImZmZjVlY2UzMTE4ODQzZjI4MDFjNzZiOWZkZWNkMTI5IiwidXNlcl9pZCI6IjQ5In0.FjEVfEOeQkE3KSgaSl0DLDrpqFvy3Ww7FsSiQ4ToFV8
+@token2 = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MzM3NTUwLCJpYXQiOjE3OTczMzU3NTAsImp0aSI6IjdkYTE2OGFiYWNkZDQ0NDhhODczNzE0ODVlZjAxNDY0IiwidXNlcl9pZCI6IjUwIn0.dZW8WLFF7vmso-l7kVfU6Zw4TRWhkJybp-r0XSUxRqc
+@refreshToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NzQyMjExMSwiaWF0IjoxNzk3MzM1NzExLCJqdGkiOiI4NDE3YzRjOTE4ZGQ0MDQ1YWU2NzZhYzJmYTU3ZjRhNiIsInVzZXJfaWQiOiI0OSJ9.N4Q1fLFsBjDoKVVFQVkMvovOTn3B6AWJFWFJGzLTxPg
 
 # URL base
 @baseUrl = http://127.0.0.1:8000/api/v1
 
 # IDs
-@idCategoria = 165
-@idEvento = 528
+@idCategoria = 205
+@idEvento = 658
 @idEtiqueta = 1
 @idEtiqueta2 = 2
 @idinexistente = 99999
@@ -288,6 +288,42 @@ Authorization: Bearer {{token}}
     ]
 }
 
+### E2 Crear evento sin categoria ni etiquetas - 201
+POST {{baseUrl}}/eventos/ HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "titulo": "Evento sin relaciones",
+    "descripcion": "Prueba de creacion sin relaciones opcionales.",
+    "lugar": "Copiapó"
+}
+
+### E2 Manipular organizador durante creacion - 201
+POST {{baseUrl}}/eventos/ HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "titulo": "Prueba de seguridad",
+    "descripcion": "Comprobacion de la identidad del organizador.",
+    "lugar": "Copiapó",
+    "organizador": "organizador02"
+}
+
+### E2 Multiples campos invalidos - 400
+POST {{baseUrl}}/eventos/ HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "titulo": "AB",
+    "descripcion": "Corta",
+    "lugar": "",
+    "categoria": {{idinexistente}},
+    "etiquetas": [{{idinexistente}}]
+}
+
 ### E2 Datos inválidos - 400
 POST {{baseUrl}}/eventos/ HTTP/1.1
 Content-Type: application/json
@@ -420,6 +456,15 @@ Authorization: Bearer {{token}}
     "titulo": "Festival de verano"
 }
 
+### E5 Intentar cambiar organizador - 200
+PATCH {{baseUrl}}/eventos/{{idEvento}}/ HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "organizador": "organizador02"
+}
+
 ### E5 Modificar parcialmente evento - 400
 PATCH {{baseUrl}}/eventos/{{idEvento}}/ HTTP/1.1
 Content-Type: application/json
@@ -428,6 +473,7 @@ Authorization: Bearer {{token}}
 {
     "titulo": "AB"
 }
+
 
 ### E5 Modificar parcialmente evento - 401
 PATCH {{baseUrl}}/eventos/{{idEvento}}/ HTTP/1.1
