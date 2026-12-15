@@ -1,0 +1,295 @@
+# Tokens
+@baseUrl = http://127.0.0.1:8000/api/v1
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MzM1MzM1LCJpYXQiOjE3OTczMzM1MzUsImp0aSI6IjllNGEwNjQ5ZjBiMDRhZjJhZjMzMDAwMDdjNzdjZGEyIiwidXNlcl9pZCI6IjQ5In0.oqSaecf-EMv_k-ZWCganZzG9SsCk9CTqCy3OntPzPC8
+@token2 = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MzMzNzg0LCJpYXQiOjE3OTczMzE5ODQsImp0aSI6IjFmYWEyMDU5ODFiMTRkMWRiNWEwYWZjYjZlZGRlYTNjIiwidXNlcl9pZCI6IjUwIn0.pmfqiFZUnVPBKaYw2rjtKn3gipOdF10AHu3ovWZjT-Q
+@idCategoriaCultura = 175
+@idCategoriaDeportes = 176
+@idEvento = 555
+@idinexistente = 99999
+
+### Preparacion - Crear categoria Cultura - 201
+POST {{baseUrl}}/categorias/ HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "nombre": "Cultura"
+}
+
+### Preparacion - Crear categoria Deportes - 201
+POST {{baseUrl}}/categorias/ HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "nombre": "Deportes"
+}
+
+### Preparacion - Ajedrez regional - 201
+POST {{baseUrl}}/eventos/ HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "titulo": "Ajedrez regional",
+    "descripcion": "Actividad regional abierta a la comunidad.",
+    "lugar": "Copiapó",
+    "categoria": {{idCategoriaDeportes}},
+    "etiquetas": []
+}
+
+### Preparacion - Biblioteca abierta - 201
+POST {{baseUrl}}/eventos/ HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer {{token2}}
+
+{
+    "titulo": "Biblioteca abierta",
+    "descripcion": "Actividad regional abierta a la comunidad.",
+    "lugar": "Caldera",
+    "categoria": {{idCategoriaCultura}},
+    "etiquetas": []
+}
+
+### Preparacion - Caminata familiar - 201
+POST {{baseUrl}}/eventos/ HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "titulo": "Caminata familiar",
+    "descripcion": "Actividad regional abierta a la comunidad.",
+    "lugar": "Tierra Amarilla",
+    "categoria": {{idCategoriaDeportes}},
+    "etiquetas": []
+}
+
+### Preparacion - Danza regional - 201
+POST {{baseUrl}}/eventos/ HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer {{token2}}
+
+{
+    "titulo": "Danza regional",
+    "descripcion": "Actividad regional abierta a la comunidad.",
+    "lugar": "Vallenar",
+    "categoria": {{idCategoriaCultura}},
+    "etiquetas": []
+}
+
+### Preparacion - Exposición artística - 201
+POST {{baseUrl}}/eventos/ HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "titulo": "Exposición artística",
+    "descripcion": "Actividad regional abierta a la comunidad.",
+    "lugar": "Copiapó",
+    "categoria": {{idCategoriaCultura}},
+    "etiquetas": []
+}
+
+### Preparacion - Feria del libro - 201
+POST {{baseUrl}}/eventos/ HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "titulo": "Feria del libro",
+    "descripcion": "Presentación de manuscritos originales.",
+    "lugar": "Caldera",
+    "categoria": {{idCategoriaCultura}},
+    "etiquetas": []
+}
+
+### Preparacion - Gala musical - 201
+POST {{baseUrl}}/eventos/ HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer {{token2}}
+
+{
+    "titulo": "Gala musical",
+    "descripcion": "Actividad regional abierta a la comunidad.",
+    "lugar": "Vallenar",
+    "categoria": {{idCategoriaCultura}},
+    "etiquetas": []
+}
+
+### Preparacion - Hockey regional - 201
+POST {{baseUrl}}/eventos/ HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer {{token2}}
+
+{
+    "titulo": "Hockey regional",
+    "descripcion": "Actividad regional abierta a la comunidad.",
+    "lugar": "Copiapó",
+    "categoria": {{idCategoriaDeportes}},
+    "etiquetas": []
+}
+
+### Preparacion - Intercambio literario - 201
+POST {{baseUrl}}/eventos/ HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "titulo": "Intercambio literario",
+    "descripcion": "Actividad regional abierta a la comunidad.",
+    "lugar": "Caldera",
+    "categoria": {{idCategoriaCultura}},
+    "etiquetas": []
+}
+
+### Preparacion - Jornada deportiva - 201
+POST {{baseUrl}}/eventos/ HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer {{token2}}
+
+{
+    "titulo": "Jornada deportiva",
+    "descripcion": "Actividad regional abierta a la comunidad.",
+    "lugar": "Tierra Amarilla",
+    "categoria": {{idCategoriaDeportes}},
+    "etiquetas": []
+}
+
+# Actualizar idEvento con el ID de un evento del usuario 1.
+
+### E1 - Predeterminada
+GET {{baseUrl}}/eventos/ HTTP/1.1
+
+### E1 - Primera pagina
+GET {{baseUrl}}/eventos/?page=1 HTTP/1.1
+
+### E1 - Segunda pagina
+GET {{baseUrl}}/eventos/?page=2 HTTP/1.1
+
+### E1 - Tres por pagina
+GET {{baseUrl}}/eventos/?page_size=3 HTTP/1.1
+
+### E1 - Segunda pagina de tres
+GET {{baseUrl}}/eventos/?page=2&page_size=3 HTTP/1.1
+
+### E1 - Limite maximo
+GET {{baseUrl}}/eventos/?page_size=100 HTTP/1.1
+
+### E1 - Pagina inexistente - 404
+GET {{baseUrl}}/eventos/?page=99999 HTTP/1.1
+
+### E1 - Buscar titulo
+GET {{baseUrl}}/eventos/?search=Feria HTTP/1.1
+
+### E1 - Buscar descripcion
+GET {{baseUrl}}/eventos/?search=manuscritos HTTP/1.1
+
+### E1 - Buscar lugar
+GET {{baseUrl}}/eventos/?search=Caldera HTTP/1.1
+
+### E1 - Mayusculas
+GET {{baseUrl}}/eventos/?search=FERIA HTTP/1.1
+
+### E1 - Minusculas
+GET {{baseUrl}}/eventos/?search=feria HTTP/1.1
+
+### E1 - Sin coincidencias
+GET {{baseUrl}}/eventos/?search=xyz987654 HTTP/1.1
+
+### E1 - Titulo ascendente
+GET {{baseUrl}}/eventos/?ordering=titulo HTTP/1.1
+
+### E1 - Titulo descendente
+GET {{baseUrl}}/eventos/?ordering=-titulo HTTP/1.1
+
+### E1 - ID ascendente
+GET {{baseUrl}}/eventos/?ordering=id HTTP/1.1
+
+### E1 - ID descendente
+GET {{baseUrl}}/eventos/?ordering=-id HTTP/1.1
+
+### E1 - Lugar
+GET {{baseUrl}}/eventos/?ordering=lugar HTTP/1.1
+
+### E1 - Cultura
+GET {{baseUrl}}/eventos/?categoria={{idCategoriaCultura}} HTTP/1.1
+
+### E1 - Deportes
+GET {{baseUrl}}/eventos/?categoria={{idCategoriaDeportes}} HTTP/1.1
+
+### E1 - Categoria inexistente
+GET {{baseUrl}}/eventos/?categoria={{idinexistente}} HTTP/1.1
+
+### E1 - Categoria no numerica
+GET {{baseUrl}}/eventos/?categoria=abc HTTP/1.1
+
+### E1 - Categoria vacia
+GET {{baseUrl}}/eventos/?categoria= HTTP/1.1
+
+### E1 - Categoria decimal
+GET {{baseUrl}}/eventos/?categoria=1.5 HTTP/1.1
+
+### E1 - Categoria Unicode - limite adicional
+## Ojito
+GET {{baseUrl}}/eventos/?categoria=%C2%B2 HTTP/1.1
+
+### E1 - Mios anonimo
+GET {{baseUrl}}/eventos/?mios=1 HTTP/1.1
+
+### E1 - Categoria y busqueda
+GET {{baseUrl}}/eventos/?categoria={{idCategoriaCultura}}&search=Caldera HTTP/1.1
+
+### E1 - Categoria y orden
+GET {{baseUrl}}/eventos/?categoria={{idCategoriaCultura}}&ordering=-titulo HTTP/1.1
+
+### E1 - Categoria y paginacion
+GET {{baseUrl}}/eventos/?categoria={{idCategoriaCultura}}&page_size=2&page=2 HTTP/1.1
+
+### E1 - Mios usuario 1
+GET {{baseUrl}}/eventos/?mios=1 HTTP/1.1
+Authorization: Bearer {{token}}
+
+### E1 - Mios usuario 2
+GET {{baseUrl}}/eventos/?mios=1 HTTP/1.1
+Authorization: Bearer {{token2}}
+
+### E1 - Mios desactivado
+GET {{baseUrl}}/eventos/?mios=0 HTTP/1.1
+Authorization: Bearer {{token}}
+
+### E1 - Mios no reconocido
+GET {{baseUrl}}/eventos/?mios=true HTTP/1.1
+Authorization: Bearer {{token}}
+
+### E1 - Mios y categoria
+GET {{baseUrl}}/eventos/?mios=1&categoria={{idCategoriaCultura}} HTTP/1.1
+Authorization: Bearer {{token}}
+
+### E1 - Todos los filtros
+GET {{baseUrl}}/eventos/?mios=1&categoria={{idCategoriaCultura}}&search=Caldera&ordering=-titulo&page_size=1&page=1 HTTP/1.1
+Authorization: Bearer {{token}}
+
+### E3 - Filtros no afectan detalle - 200
+GET {{baseUrl}}/eventos/{{idEvento}}/?search=xyz987654 HTTP/1.1
+
+### E3 - Filtros no afectan detalle - 200
+GET {{baseUrl}}/eventos/{{idEvento}}/?categoria={{idinexistente}} HTTP/1.1
+
+### E3 - Filtros no afectan detalle - 200
+GET {{baseUrl}}/eventos/{{idEvento}}/?mios=1 HTTP/1.1
+Authorization: Bearer {{token2}}
+
+### E3 - Filtros no afectan detalle - 200
+GET {{baseUrl}}/eventos/{{idEvento}}/?page=99999 HTTP/1.1
+
+### Listado ordenado sin paginacion - 200
+GET {{baseUrl}}/categorias/ HTTP/1.1
+
+### Listado ordenado sin paginacion - 200
+GET {{baseUrl}}/categorias/?page_size=1 HTTP/1.1
+
+### Listado ordenado sin paginacion - 200
+GET {{baseUrl}}/etiquetas/ HTTP/1.1
+
+### Listado ordenado sin paginacion - 200
+GET {{baseUrl}}/etiquetas/?page_size=1 HTTP/1.1

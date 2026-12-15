@@ -303,7 +303,7 @@ headers=dict(response.headers) daba problemas para almacenar el encabezado. Se p
 # Https
 - Se empezo a crear y organizar los https como si fuera una base
 - Se logro diseñar la base de los http
-- Se le pregunto en el buscador directamente "declarar constantes en http". Se consiguio la siguiente información
+- Se le pregunto en el buscador directamente "declarar constantes en http". -Se consiguio la siguiente información
 ```python
 @baseUrl = https://ejemplo.com
 @token = tu_token_aqui
@@ -311,3 +311,9 @@ headers=dict(response.headers) daba problemas para almacenar el encabezado. Se p
 GET {{baseUrl}}/usuarios
 Authorization: Bearer {{token}}
 ```
+- Se le paso a la IA el archivo http para mejorar la legibilidad y escritura de comentarios
+- Al momento de hacer pruebas de filtro.http. Se encontro lo siguiente
+### E1 - Categoria Unicode - limite adicional
+## Ojito
+GET {{baseUrl}}/eventos/?categoria=%C2%B2 HTTP/1.1
+- La solución es agregar categoria.isascii()

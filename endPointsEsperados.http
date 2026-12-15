@@ -1,0 +1,564 @@
+# Tokens
+@token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MzM1MTEzLCJpYXQiOjE3OTczMzMzMTMsImp0aSI6IjRkM2Q0NDhkMmVhMTRkYjY5MWZmOTk5MDQ4ZDk2MzliIiwidXNlcl9pZCI6IjQ5In0.ZyjxG9YhgcOXATDFYNYgZtRaBRHRnI_h48B_a6diQzU"
+@token2 = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MzMzNzg0LCJpYXQiOjE3OTczMzE5ODQsImp0aSI6IjFmYWEyMDU5ODFiMTRkMWRiNWEwYWZjYjZlZGRlYTNjIiwidXNlcl9pZCI6IjUwIn0.pmfqiFZUnVPBKaYw2rjtKn3gipOdF10AHu3ovWZjT-Q
+@refreshToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NzQxODM4NCwiaWF0IjoxNzk3MzMxOTg0LCJqdGkiOiI4MTdkMDhmODk0MTY0MWFiYWQ5ZmU2NWEwYzE0MDhkYiIsInVzZXJfaWQiOiI1MCJ9.qv8cI5AcvdGWkLqqCNBVc_yi_OoksIzIwGc96BDUeiQ
+
+# URL base
+@baseUrl = http://127.0.0.1:8000/api/v1
+
+# IDs
+@idCategoria = 165
+@idEvento = 528
+@idEtiqueta = 1
+@idEtiqueta2 = 2
+@idinexistente = 99999
+
+### A1 Registrar usuario 1 - 201
+POST {{baseUrl}}/auth/register/ HTTP/1.1
+Content-Type: application/json
+
+{
+    "username": "organizador01",
+    "email": "organizador01@example.com",
+    "password": "organizador01",
+    "password2": "organizador01"
+}
+
+### A1 Registrar usuario 2 - 201
+POST {{baseUrl}}/auth/register/ HTTP/1.1
+Content-Type: application/json
+
+{
+    "username": "organizador02",
+    "email": "organizador02@example.com",
+    "password": "organizador02",
+    "password2": "organizador02"
+}
+
+### A1 Campos obligatorios ausentes - 400
+POST {{baseUrl}}/auth/register/ HTTP/1.1
+Content-Type: application/json
+
+{}
+
+### A1 Contraseñas distintas - 400
+POST {{baseUrl}}/auth/register/ HTTP/1.1
+Content-Type: application/json
+
+{
+    "username": "prueba_distinta",
+    "password": "FeriaAtacama2026",
+    "password2": "OtraClave2026"
+}
+
+### A2 Iniciar sesión usuario 1 - 200
+POST {{baseUrl}}/auth/token/ HTTP/1.1
+Content-Type: application/json
+
+{
+    "username": "organizador01",
+    "password": "organizador01"
+}
+
+### A2 Iniciar sesión usuario 2 - 200
+POST {{baseUrl}}/auth/token/ HTTP/1.1
+Content-Type: application/json
+
+{
+    "username": "organizador02",
+    "password": "organizador02"
+}
+
+### A2 Credenciales incorrectas - 401
+POST {{baseUrl}}/auth/token/ HTTP/1.1
+Content-Type: application/json
+
+{
+    "username": "organizador01",
+    "password": "Incorrecta"
+}
+
+### A3 Refresh válido - 200
+POST {{baseUrl}}/auth/token/refresh/ HTTP/1.1
+Content-Type: application/json
+
+{
+    "refresh": "{{refreshToken}}"
+}
+
+### A3 Refresh inválido - 401
+POST {{baseUrl}}/auth/token/refresh/ HTTP/1.1
+Content-Type: application/json
+
+{
+    "refresh": "token_invalido"
+}
+
+### A4 Consultar perfil - 200
+GET {{baseUrl}}/auth/profile/ HTTP/1.1
+Authorization: Bearer {{token}}
+
+### A4 Sin token - 401
+GET {{baseUrl}}/auth/profile/ HTTP/1.1
+
+### A4 Token inválido - 401
+GET {{baseUrl}}/auth/profile/ HTTP/1.1
+Authorization: Bearer token_invalido
+
+### K1 Consultar categorías - 200
+GET {{baseUrl}}/categorias/ HTTP/1.1
+
+### K2 Crear categoría - 201
+POST {{baseUrl}}/categorias/ HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "nombre": "Cultura de prueba"
+}
+
+### K2 Nombre con espacios - 400
+POST {{baseUrl}}/categorias/ HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "nombre": "    "
+}
+
+### K2 JSON mal formado - 400
+POST {{baseUrl}}/categorias/ HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "nombre": "Cultura",
+}
+
+### K2 Sin token - 401
+POST {{baseUrl}}/categorias/ HTTP/1.1
+Content-Type: application/json
+
+{
+    "nombre": "Deportes"
+}
+
+### K3 Consultar categoría - 200
+GET {{baseUrl}}/categorias/{{idCategoria}}/ HTTP/1.1
+
+### K3 Categoría inexistente - 404
+GET {{baseUrl}}/categorias/{{idinexistente}}/ HTTP/1.1
+
+### K4 Actualizar categoría - 200
+PUT {{baseUrl}}/categorias/{{idCategoria}}/ HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "nombre": "Cultura regional"
+}
+
+### K4 Actualizar categoría - 400
+PUT {{baseUrl}}/categorias/{{idCategoria}}/ HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{}
+
+### K4 Actualizar categoría - 401
+PUT {{baseUrl}}/categorias/{{idCategoria}}/ HTTP/1.1
+Content-Type: application/json
+
+{
+    "nombre": "Deportes"
+}
+
+### K4 Actualizar categoría - 404
+PUT {{baseUrl}}/categorias/{{idinexistente}}/ HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "nombre": "Deportes"
+}
+
+### K4b Modificar parcialmente categoría - 200
+PATCH {{baseUrl}}/categorias/{{idCategoria}}/ HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "nombre": "Cultura de Atacama"
+}
+
+### K4b Modificar parcialmente categoría sin campos - 200
+PATCH {{baseUrl}}/categorias/{{idCategoria}}/ HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{}
+
+### K4b Modificar parcialmente categoría - 400
+PATCH {{baseUrl}}/categorias/{{idCategoria}}/ HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "nombre": ""
+}
+
+### K4b Modificar parcialmente categoría - 401
+PATCH {{baseUrl}}/categorias/{{idCategoria}}/ HTTP/1.1
+Content-Type: application/json
+
+{
+    "nombre": "Deportes"
+}
+
+### K4b Modificar parcialmente categoría - 404
+PATCH {{baseUrl}}/categorias/{{idinexistente}}/ HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "nombre": "Deportes"
+}
+
+### K5 Eliminar categoría sin token - 401
+DELETE {{baseUrl}}/categorias/{{idCategoria}}/ HTTP/1.1
+
+### K5 Eliminar categoría inexistente - 404
+DELETE {{baseUrl}}/categorias/{{idinexistente}}/ HTTP/1.1
+Authorization: Bearer {{token}}
+
+### T1 Consultar etiquetas - 200
+GET {{baseUrl}}/etiquetas/ HTTP/1.1
+
+### T2 Crear etiqueta - 201
+POST {{baseUrl}}/etiquetas/ HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "nombre": "Gratuito"
+}
+
+### T2 Crear segunda etiqueta - 201
+POST {{baseUrl}}/etiquetas/ HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "nombre": "Cultural"
+}
+
+### T2 Nombre ausente - 400
+POST {{baseUrl}}/etiquetas/ HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{}
+
+### T2 Sin token - 401
+POST {{baseUrl}}/etiquetas/ HTTP/1.1
+Content-Type: application/json
+
+{
+    "nombre": "Deportes"
+}
+
+### E1 Consultar eventos - 200
+GET {{baseUrl}}/eventos/ HTTP/1.1
+
+### E1 Página inexistente - 404
+GET {{baseUrl}}/eventos/?page=99999 HTTP/1.1
+
+### E2 Crear evento - 201
+POST {{baseUrl}}/eventos/ HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "titulo": "Feria del libro",
+    "descripcion": "Encuentro cultural de escritores regionales.",
+    "lugar": "Copiapó",
+    "categoria": {{idCategoria}},
+    "etiquetas": [
+        {{idEtiqueta}}
+    ]
+}
+
+### E2 Datos inválidos - 400
+POST {{baseUrl}}/eventos/ HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "titulo": "AB",
+    "descripcion": "Corta",
+    "lugar": ""
+}
+
+### E2 Sin token - 401
+POST {{baseUrl}}/eventos/ HTTP/1.1
+Content-Type: application/json
+
+{
+    "titulo": "Feria del libro",
+    "descripcion": "Encuentro cultural de escritores regionales.",
+    "lugar": "Copiapó",
+    "categoria": {{idCategoria}},
+    "etiquetas": [
+        {{idEtiqueta}}
+    ]
+}
+
+### K5 Eliminar categoría CON eventos asociados - 409
+DELETE {{baseUrl}}/categorias/{{idCategoria}}/ HTTP/1.1
+Authorization: Bearer {{token}}
+
+### K5 Comprobar categoría conservada - 200
+GET {{baseUrl}}/categorias/{{idCategoria}}/ HTTP/1.1
+
+### E3 Consultar evento - 200
+GET {{baseUrl}}/eventos/{{idEvento}}/ HTTP/1.1
+
+### E3 Evento inexistente - 404
+GET {{baseUrl}}/eventos/{{idinexistente}}/ HTTP/1.1
+
+### E4 Actualizar evento completo - 200
+PUT {{baseUrl}}/eventos/{{idEvento}}/ HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "titulo": "Festival cultural de Atacama",
+    "descripcion": "Encuentro cultural de escritores regionales.",
+    "lugar": "Caldera",
+    "categoria": {{idCategoria}},
+    "etiquetas": [
+        {{idEtiqueta}},
+        {{idEtiqueta2}}
+    ]
+}
+
+### E4 Reemplazar etiquetas - 200
+PUT {{baseUrl}}/eventos/{{idEvento}}/ HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "titulo": "Festival cultural de Atacama",
+    "descripcion": "Encuentro cultural de escritores regionales.",
+    "lugar": "Caldera",
+    "categoria": {{idCategoria}},
+    "etiquetas": [
+        {{idEtiqueta2}}
+    ]
+}
+
+### E4 Actualizar evento - 400
+PUT {{baseUrl}}/eventos/{{idEvento}}/ HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{}
+
+### E4 Actualizar evento - 401
+PUT {{baseUrl}}/eventos/{{idEvento}}/ HTTP/1.1
+Content-Type: application/json
+
+{
+    "titulo": "Festival cultural de Atacama",
+    "descripcion": "Encuentro cultural de escritores regionales.",
+    "lugar": "Caldera",
+    "categoria": {{idCategoria}},
+    "etiquetas": [
+        {{idEtiqueta}},
+        {{idEtiqueta2}}
+    ]
+}
+
+### E4 Actualizar evento - 403
+PUT {{baseUrl}}/eventos/{{idEvento}}/ HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer {{token2}}
+
+{
+    "titulo": "Festival cultural de Atacama",
+    "descripcion": "Encuentro cultural de escritores regionales.",
+    "lugar": "Caldera",
+    "categoria": {{idCategoria}},
+    "etiquetas": [
+        {{idEtiqueta}},
+        {{idEtiqueta2}}
+    ]
+}
+
+### E4 Actualizar evento - 404
+PUT {{baseUrl}}/eventos/{{idinexistente}}/ HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "titulo": "Festival cultural de Atacama",
+    "descripcion": "Encuentro cultural de escritores regionales.",
+    "lugar": "Caldera",
+    "categoria": {{idCategoria}},
+    "etiquetas": [
+        {{idEtiqueta}},
+        {{idEtiqueta2}}
+    ]
+}
+
+### E5 Modificar parcialmente evento - 200
+PATCH {{baseUrl}}/eventos/{{idEvento}}/ HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "titulo": "Festival de verano"
+}
+
+### E5 Modificar parcialmente evento - 400
+PATCH {{baseUrl}}/eventos/{{idEvento}}/ HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "titulo": "AB"
+}
+
+### E5 Modificar parcialmente evento - 401
+PATCH {{baseUrl}}/eventos/{{idEvento}}/ HTTP/1.1
+Content-Type: application/json
+
+{
+    "titulo": "Nuevo festival"
+}
+
+### E5 Modificar parcialmente evento - 403
+PATCH {{baseUrl}}/eventos/{{idEvento}}/ HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer {{token2}}
+
+{
+    "titulo": "Nuevo festival"
+}
+
+### E5 Modificar parcialmente evento - 404
+PATCH {{baseUrl}}/eventos/{{idinexistente}}/ HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "titulo": "Nuevo festival"
+}
+
+### E5 Cuerpo vacío - 200
+PATCH {{baseUrl}}/eventos/{{idEvento}}/ HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{}
+
+### E5 Categoría inexistente - 400
+PATCH {{baseUrl}}/eventos/{{idEvento}}/ HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "categoria": {{idinexistente}}
+}
+
+### E5 Etiqueta inexistente - 400
+PATCH {{baseUrl}}/eventos/{{idEvento}}/ HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "etiquetas": [
+        {{idinexistente}}
+    ]
+}
+
+### E5 Quitar etiquetas - 200
+#PATCH {{baseUrl}}/eventos/{{idEvento}}/ HTTP/1.1
+PATCH {{baseUrl}}/eventos/531/ HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "etiquetas": []
+}
+
+### E5 Quitar categoría - 200
+# PATCH {{baseUrl}}/eventos/{{idEvento}}/ HTTP/1.1
+PATCH {{baseUrl}}/eventos/531/ HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "categoria": null
+}
+
+### E5 Restaurar categoría - 200
+PATCH {{baseUrl}}/eventos/{{idEvento}}/ HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "categoria": {{idCategoria}}
+}
+
+### Precedencia de errores - 401
+PUT {{baseUrl}}/eventos/{{idinexistente}}/ HTTP/1.1
+Content-Type: application/json
+
+{}
+
+### Precedencia de errores - 404
+PUT {{baseUrl}}/eventos/{{idinexistente}}/ HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{}
+
+### Precedencia de errores - 403
+PUT {{baseUrl}}/eventos/{{idEvento}}/ HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer {{token2}}
+
+{}
+
+### Precedencia de errores - 400
+PUT {{baseUrl}}/eventos/{{idEvento}}/ HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{}
+
+### E6 Eliminar evento - 401
+DELETE {{baseUrl}}/eventos/{{idEvento}}/ HTTP/1.1
+
+### E6 Eliminar evento - 403
+DELETE {{baseUrl}}/eventos/{{idEvento}}/ HTTP/1.1
+Authorization: Bearer {{token2}}
+
+### E6 Eliminar evento - 404
+DELETE {{baseUrl}}/eventos/{{idinexistente}}/ HTTP/1.1
+Authorization: Bearer {{token}}
+
+### E6 Eliminar evento - 204
+DELETE {{baseUrl}}/eventos/{{idEvento}}/ HTTP/1.1
+Authorization: Bearer {{token}}
+
+### E6 Comprobar eliminación - 404
+GET {{baseUrl}}/eventos/{{idEvento}}/ HTTP/1.1
+
+### K5 Eliminar categoría sin eventos asociados - 204
+DELETE {{baseUrl}}/categorias/{{idCategoria}}/ HTTP/1.1
+Authorization: Bearer {{token}}
+
+### K5 Comprobar eliminación - 404
+GET {{baseUrl}}/categorias/{{idCategoria}}/ HTTP/1.1

@@ -1,7 +1,4 @@
-from rest_framework import generics, viewsets, permissions, response, status, filters
-from django.db.models.deletion import ProtectedError
-from django.http import JsonResponse
-
+from rest_framework import generics, viewsets, permissions, filters
 
 from .models import Categoria, Etiqueta, Evento
 from .serializers import (CategoriaSerializer, EtiquetaSerializer,
@@ -83,7 +80,7 @@ class EventoViewSet(viewsets.ModelViewSet):
 
         categoria = self.request.query_params.get("categoria")
 
-        if categoria and categoria.isdigit():
+        if categoria and categoria.isascii() and categoria.isdigit():
             queryset = queryset.filter(
                 categoria_id=categoria
             )
