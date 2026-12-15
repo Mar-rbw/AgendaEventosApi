@@ -148,8 +148,15 @@ REST_FRAMEWORK = {
         'rest_framework.parsers.JSONParser',
     ],
     "EXCEPTION_HANDLER": "eventos.exceptions.manejador_excepciones",
-    
+    'DEFAULT_THROTTLE_CLASSES': [
+        'rest_framework.throttling.AnonRateThrottle',
+        'rest_framework.throttling.UserRateThrottle'
+        ],
+    'DEFAULT_THROTTLE_RATES': {
+        'anon': '20/min',
+        'user': '100/min'},
 }
+
 
 SIMPLE_JWT = {
     "ACCESS_TOKEN_LIFETIME": timedelta(minutes=30),

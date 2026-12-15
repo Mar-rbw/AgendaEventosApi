@@ -317,3 +317,5 @@ Authorization: Bearer {{token}}
 ## Ojito
 GET {{baseUrl}}/eventos/?categoria=%C2%B2 HTTP/1.1
 - La solución es agregar categoria.isascii()
+- Se reviso la ppt 28
+- Se agrego limitar peticiones: throttling

@@ -1,0 +1,612 @@
+{
+  "alumno": "",
+  "api": "http://127.0.0.1:8000/api/v1",
+  "informe": {
+    "fecha": "2026-12-15T11:26:38.627Z",
+    "urlBase": "http://127.0.0.1:8000/api/v1",
+    "verificaciones": [
+      {
+        "id": "A1.1",
+        "indicador": "A1",
+        "nivel": "Núcleo",
+        "endpoint": "K1",
+        "titulo": "La API responde en la URL base y devuelve 200",
+        "ok": true,
+        "mensaje": "Cumple."
+      },
+      {
+        "id": "A1.2",
+        "indicador": "A1",
+        "nivel": "Núcleo",
+        "endpoint": "K1",
+        "titulo": "Las respuestas son JSON (Content-Type application/json)",
+        "ok": true,
+        "mensaje": "Cumple."
+      },
+      {
+        "id": "A1.3",
+        "indicador": "A1",
+        "nivel": "Núcleo",
+        "endpoint": "CORS",
+        "titulo": "CORS permite las peticiones desde http://localhost:3000",
+        "ok": true,
+        "mensaje": "Cumple."
+      },
+      {
+        "id": "A1.4",
+        "indicador": "A1",
+        "nivel": "Complementario",
+        "endpoint": "E3",
+        "titulo": "Un recurso inexistente responde 404 en JSON con la clave \"detail\"",
+        "ok": true,
+        "mensaje": "Cumple."
+      },
+      {
+        "id": "A2.1",
+        "indicador": "A2",
+        "nivel": "Complementario",
+        "endpoint": "A1",
+        "titulo": "Registro: 201 con id, username y email (sin contraseñas)",
+        "ok": true,
+        "mensaje": "Cumple."
+      },
+      {
+        "id": "A2.2",
+        "indicador": "A2",
+        "nivel": "Complementario",
+        "endpoint": "A1",
+        "titulo": "Registro con username repetido: 400 con la clave \"username\"",
+        "ok": true,
+        "mensaje": "Cumple."
+      },
+      {
+        "id": "A2.3",
+        "indicador": "A2",
+        "nivel": "Complementario",
+        "endpoint": "A1",
+        "titulo": "Registro con contraseñas distintas: 400 con la clave \"password2\"",
+        "ok": true,
+        "mensaje": "Cumple."
+      },
+      {
+        "id": "A2.4",
+        "indicador": "A2",
+        "nivel": "Complementario",
+        "endpoint": "A1",
+        "titulo": "Registro con contraseña débil: 400 con la clave \"password\"",
+        "ok": true,
+        "mensaje": "Cumple."
+      },
+      {
+        "id": "A2.5",
+        "indicador": "A2",
+        "nivel": "Núcleo",
+        "endpoint": "A2",
+        "titulo": "Inicio de sesión: 200 con exactamente access y refresh",
+        "ok": true,
+        "mensaje": "Cumple."
+      },
+      {
+        "id": "A2.6",
+        "indicador": "A2",
+        "nivel": "Núcleo",
+        "endpoint": "A2",
+        "titulo": "Credenciales incorrectas: 401 con la clave \"detail\"",
+        "ok": true,
+        "mensaje": "Cumple."
+      },
+      {
+        "id": "A3.1",
+        "indicador": "A3",
+        "nivel": "Complementario",
+        "endpoint": "A4",
+        "titulo": "Perfil con token: 200 con id, username y email del dueño del token",
+        "ok": true,
+        "mensaje": "Cumple."
+      },
+      {
+        "id": "A3.2",
+        "indicador": "A3",
+        "nivel": "Complementario",
+        "endpoint": "A4",
+        "titulo": "Perfil sin token: 401 con la clave \"detail\"",
+        "ok": true,
+        "mensaje": "Cumple."
+      },
+      {
+        "id": "A3.3",
+        "indicador": "A3",
+        "nivel": "Complementario",
+        "endpoint": "A4",
+        "titulo": "Perfil con un token inválido: 401",
+        "ok": true,
+        "mensaje": "Cumple."
+      },
+      {
+        "id": "A3.4",
+        "indicador": "A3",
+        "nivel": "Avanzado",
+        "endpoint": "A3",
+        "titulo": "Renovar con refresh válido: 200 con solo \"access\", y ese access sirve",
+        "ok": true,
+        "mensaje": "Cumple."
+      },
+      {
+        "id": "A3.5",
+        "indicador": "A3",
+        "nivel": "Avanzado",
+        "endpoint": "A3",
+        "titulo": "Renovar con refresh inválido: 401",
+        "ok": true,
+        "mensaje": "Cumple."
+      },
+      {
+        "id": "A4.1",
+        "indicador": "A4",
+        "nivel": "Núcleo",
+        "endpoint": "K1",
+        "titulo": "GET /categorias/ devuelve un arreglo en la raíz (sin paginar) con id y nombre",
+        "ok": true,
+        "mensaje": "Cumple."
+      },
+      {
+        "id": "A4.2",
+        "indicador": "A4",
+        "nivel": "Núcleo",
+        "endpoint": "K1",
+        "titulo": "Las categorías vienen ordenadas por nombre de la A a la Z",
+        "ok": true,
+        "mensaje": "Cumple."
+      },
+      {
+        "id": "A4.3",
+        "indicador": "A4",
+        "nivel": "Núcleo",
+        "endpoint": "T1",
+        "titulo": "GET /etiquetas/ devuelve un arreglo ordenado por nombre con id y nombre",
+        "ok": true,
+        "mensaje": "Cumple."
+      },
+      {
+        "id": "A4.4",
+        "indicador": "A4",
+        "nivel": "Complementario",
+        "endpoint": "K3",
+        "titulo": "GET /categorias/{id}/: 200 con id y nombre",
+        "ok": true,
+        "mensaje": "Cumple."
+      },
+      {
+        "id": "A4.5",
+        "indicador": "A4",
+        "nivel": "Complementario",
+        "endpoint": "K3",
+        "titulo": "GET /categorias/{id}/ inexistente: 404 con \"detail\"",
+        "ok": true,
+        "mensaje": "Cumple."
+      },
+      {
+        "id": "A5.1",
+        "indicador": "A5",
+        "nivel": "Núcleo",
+        "endpoint": "E1",
+        "titulo": "El listado trae el sobre count, next, previous y results",
+        "ok": true,
+        "mensaje": "Cumple."
+      },
+      {
+        "id": "A5.2",
+        "indicador": "A5",
+        "nivel": "Núcleo",
+        "endpoint": "E1",
+        "titulo": "Tamaño de página por defecto 6 y \"next\" apunta a la página 2",
+        "ok": true,
+        "mensaje": "Cumple."
+      },
+      {
+        "id": "A5.3",
+        "indicador": "A5",
+        "nivel": "Núcleo",
+        "endpoint": "E1",
+        "titulo": "La segunda página trae los 4 restantes, con next null y previous con URL",
+        "ok": true,
+        "mensaje": "Cumple."
+      },
+      {
+        "id": "A5.4",
+        "indicador": "A5",
+        "nivel": "Avanzado",
+        "endpoint": "E1",
+        "titulo": "page_size cambia el tamaño de la página",
+        "ok": true,
+        "mensaje": "Cumple."
+      },
+      {
+        "id": "A5.5",
+        "indicador": "A5",
+        "nivel": "Núcleo",
+        "endpoint": "E1",
+        "titulo": "Una página que no existe responde 404 con \"detail\"",
+        "ok": true,
+        "mensaje": "Cumple."
+      },
+      {
+        "id": "A5.6",
+        "indicador": "A5",
+        "nivel": "Avanzado",
+        "endpoint": "E1",
+        "titulo": "search busca en título, descripción y lugar, sin distinguir mayúsculas",
+        "ok": true,
+        "mensaje": "Cumple."
+      },
+      {
+        "id": "A5.7",
+        "indicador": "A5",
+        "nivel": "Avanzado",
+        "endpoint": "E1",
+        "titulo": "ordering: por defecto titulo ascendente; admite titulo, id y prefijo -",
+        "ok": true,
+        "mensaje": "Cumple."
+      },
+      {
+        "id": "A5.8",
+        "indicador": "A5",
+        "nivel": "Avanzado",
+        "endpoint": "E1",
+        "titulo": "categoria filtra por id; un valor no numérico se ignora",
+        "ok": true,
+        "mensaje": "Cumple."
+      },
+      {
+        "id": "A5.9",
+        "indicador": "A5",
+        "nivel": "Avanzado",
+        "endpoint": "E1",
+        "titulo": "mios=1: con token solo los eventos del usuario; sin token se ignora",
+        "ok": true,
+        "mensaje": "Cumple."
+      },
+      {
+        "id": "A6.1",
+        "indicador": "A6",
+        "nivel": "Núcleo",
+        "endpoint": "E3",
+        "titulo": "Detalle de un evento: 9 campos exactos con categoría y etiquetas completas",
+        "ok": true,
+        "mensaje": "Cumple."
+      },
+      {
+        "id": "A6.2",
+        "indicador": "A6",
+        "nivel": "Núcleo",
+        "endpoint": "E3",
+        "titulo": "Evento sin categoría ni etiquetas: null y listas vacías",
+        "ok": true,
+        "mensaje": "Cumple."
+      },
+      {
+        "id": "A6.3",
+        "indicador": "A6",
+        "nivel": "Núcleo",
+        "endpoint": "E1",
+        "titulo": "Cada elemento del listado tiene exactamente los mismos campos del detalle",
+        "ok": true,
+        "mensaje": "Cumple."
+      },
+      {
+        "id": "A7.1",
+        "indicador": "A7",
+        "nivel": "Núcleo",
+        "endpoint": "K2",
+        "titulo": "Crear categoría: 201 con id y nombre",
+        "ok": true,
+        "mensaje": "Cumple."
+      },
+      {
+        "id": "A7.2",
+        "indicador": "A7",
+        "nivel": "Núcleo",
+        "endpoint": "K2",
+        "titulo": "Crear categoría sin nombre: 400 con la clave \"nombre\"",
+        "ok": true,
+        "mensaje": "Cumple."
+      },
+      {
+        "id": "A7.3",
+        "indicador": "A7",
+        "nivel": "Avanzado",
+        "endpoint": "T2",
+        "titulo": "Crear etiqueta: 201 con id y nombre; sin nombre, 400 con \"nombre\"",
+        "ok": true,
+        "mensaje": "Cumple."
+      },
+      {
+        "id": "A7.4",
+        "indicador": "A7",
+        "nivel": "Núcleo",
+        "endpoint": "E2",
+        "titulo": "Crear evento: 201 con el objeto completo; el organizador sale del token",
+        "ok": true,
+        "mensaje": "Cumple."
+      },
+      {
+        "id": "A7.5",
+        "indicador": "A7",
+        "nivel": "Núcleo",
+        "endpoint": "E2",
+        "titulo": "Crear evento sin categoría ni etiquetas es válido (null y [])",
+        "ok": true,
+        "mensaje": "Cumple."
+      },
+      {
+        "id": "A7.6",
+        "indicador": "A7",
+        "nivel": "Núcleo",
+        "endpoint": "E2",
+        "titulo": "Datos inválidos o faltantes: 400 con una clave por campo",
+        "ok": true,
+        "mensaje": "Cumple."
+      },
+      {
+        "id": "A7.7",
+        "indicador": "A7",
+        "nivel": "Avanzado",
+        "endpoint": "E2",
+        "titulo": "Los espacios sobrantes no cuentan para el largo mínimo de título y descripción",
+        "ok": true,
+        "mensaje": "Cumple."
+      },
+      {
+        "id": "A7.8",
+        "indicador": "A7",
+        "nivel": "Avanzado",
+        "endpoint": "E2",
+        "titulo": "Categoría o etiquetas inexistentes: 400 con la clave del campo",
+        "ok": true,
+        "mensaje": "Cumple."
+      },
+      {
+        "id": "A8.1",
+        "indicador": "A8",
+        "nivel": "Complementario",
+        "endpoint": "K4",
+        "titulo": "PUT de categoría: 200 con id y nombre; sin nombre, 400",
+        "ok": true,
+        "mensaje": "Cumple."
+      },
+      {
+        "id": "A8.2",
+        "indicador": "A8",
+        "nivel": "Complementario",
+        "endpoint": "K4b",
+        "titulo": "PATCH de categoría: 200 con id y nombre",
+        "ok": true,
+        "mensaje": "Cumple."
+      },
+      {
+        "id": "A8.3",
+        "indicador": "A8",
+        "nivel": "Complementario",
+        "endpoint": "E4",
+        "titulo": "PUT de evento por su organizador: 200 y las etiquetas se reemplazan",
+        "ok": true,
+        "mensaje": "Cumple."
+      },
+      {
+        "id": "A8.4",
+        "indicador": "A8",
+        "nivel": "Complementario",
+        "endpoint": "E4",
+        "titulo": "PUT incompleto: 400 con las claves de los campos faltantes",
+        "ok": true,
+        "mensaje": "Cumple."
+      },
+      {
+        "id": "A8.5",
+        "indicador": "A8",
+        "nivel": "Complementario",
+        "endpoint": "E5",
+        "titulo": "PATCH de evento: 200 y solo cambia lo enviado",
+        "ok": true,
+        "mensaje": "Cumple."
+      },
+      {
+        "id": "A8.6",
+        "indicador": "A8",
+        "nivel": "Complementario",
+        "endpoint": "E5",
+        "titulo": "PATCH con un campo inválido: 400 con la clave del campo",
+        "ok": true,
+        "mensaje": "Cumple."
+      },
+      {
+        "id": "A8.7",
+        "indicador": "A8",
+        "nivel": "Complementario",
+        "endpoint": "E6",
+        "titulo": "DELETE de evento: 204 sin cuerpo y luego 404",
+        "ok": true,
+        "mensaje": "Cumple."
+      },
+      {
+        "id": "A8.8",
+        "indicador": "A8",
+        "nivel": "Avanzado",
+        "endpoint": "K5",
+        "titulo": "DELETE de una categoría sin eventos: 204 sin cuerpo",
+        "ok": true,
+        "mensaje": "Cumple."
+      },
+      {
+        "id": "A9.1",
+        "indicador": "A9",
+        "nivel": "Núcleo",
+        "endpoint": "K1, T1, E1, K3",
+        "titulo": "La lectura es pública: los GET responden 200 sin token",
+        "ok": true,
+        "mensaje": "Cumple."
+      },
+      {
+        "id": "A9.2",
+        "indicador": "A9",
+        "nivel": "Núcleo",
+        "endpoint": "K2, T2, E2",
+        "titulo": "Crear sin token: 401 con \"detail\" en categorías, etiquetas y eventos",
+        "ok": true,
+        "mensaje": "Cumple."
+      },
+      {
+        "id": "A9.3",
+        "indicador": "A9",
+        "nivel": "Complementario",
+        "endpoint": "E4, E5, E6",
+        "titulo": "Editar o eliminar sin token: 401",
+        "ok": true,
+        "mensaje": "Cumple."
+      },
+      {
+        "id": "A9.4",
+        "indicador": "A9",
+        "nivel": "Complementario",
+        "endpoint": "E4, E5, E6",
+        "titulo": "Un token inválido o vencido responde 401",
+        "ok": true,
+        "mensaje": "Cumple."
+      },
+      {
+        "id": "A9.5",
+        "indicador": "A9",
+        "nivel": "Complementario",
+        "endpoint": "E4, E5, E6",
+        "titulo": "Otro usuario no puede editar ni eliminar: 403 con \"detail\" (y el evento sigue ahí)",
+        "ok": true,
+        "mensaje": "Cumple."
+      },
+      {
+        "id": "A9.6",
+        "indicador": "A9",
+        "nivel": "Avanzado",
+        "endpoint": "E4",
+        "titulo": "Orden de las verificaciones: 401 → 404 → 403 → 400",
+        "ok": true,
+        "mensaje": "Cumple."
+      },
+      {
+        "id": "A9.7",
+        "indicador": "A9",
+        "nivel": "Avanzado",
+        "endpoint": "K5",
+        "titulo": "Eliminar una categoría con eventos: 409 con \"detail\" y no se elimina",
+        "ok": true,
+        "mensaje": "Cumple."
+      },
+      {
+        "id": "A9.8",
+        "indicador": "A9",
+        "nivel": "Complementario",
+        "endpoint": "K4, K5",
+        "titulo": "Editar o eliminar una categoría inexistente: 404 con \"detail\"",
+        "ok": true,
+        "mensaje": "Cumple."
+      }
+    ],
+    "indicadores": [
+      {
+        "id": "A1",
+        "total": 4,
+        "cumplidas": 4,
+        "proporcion": 1,
+        "nivel": "Destacado"
+      },
+      {
+        "id": "A2",
+        "total": 6,
+        "cumplidas": 6,
+        "proporcion": 1,
+        "nivel": "Destacado"
+      },
+      {
+        "id": "A3",
+        "total": 5,
+        "cumplidas": 5,
+        "proporcion": 1,
+        "nivel": "Destacado"
+      },
+      {
+        "id": "A4",
+        "total": 5,
+        "cumplidas": 5,
+        "proporcion": 1,
+        "nivel": "Destacado"
+      },
+      {
+        "id": "A5",
+        "total": 9,
+        "cumplidas": 9,
+        "proporcion": 1,
+        "nivel": "Destacado"
+      },
+      {
+        "id": "A6",
+        "total": 3,
+        "cumplidas": 3,
+        "proporcion": 1,
+        "nivel": "Destacado"
+      },
+      {
+        "id": "A7",
+        "total": 8,
+        "cumplidas": 8,
+        "proporcion": 1,
+        "nivel": "Destacado"
+      },
+      {
+        "id": "A8",
+        "total": 8,
+        "cumplidas": 8,
+        "proporcion": 1,
+        "nivel": "Destacado"
+      },
+      {
+        "id": "A9",
+        "total": 8,
+        "cumplidas": 8,
+        "proporcion": 1,
+        "nivel": "Destacado"
+      }
+    ],
+    "porNivel": {
+      "Núcleo": {
+        "total": 22,
+        "cumplidas": 22
+      },
+      "Complementario": {
+        "total": 21,
+        "cumplidas": 21
+      },
+      "Avanzado": {
+        "total": 13,
+        "cumplidas": 13
+      }
+    },
+    "residuos": 0
+  },
+  "niveles": {
+    "A1": "Destacado",
+    "A2": "Destacado",
+    "A3": "Destacado",
+    "A4": "Destacado",
+    "A5": "Destacado",
+    "A6": "Destacado",
+    "A7": "Destacado",
+    "A8": "Destacado",
+    "A9": "Destacado"
+  },
+  "puntaje": {
+    "A": 50,
+    "B": 0,
+    "C": 0,
+    "total": 50
+  },
+  "nota": 3.5
+}
